@@ -1,5 +1,5 @@
 name        := "nginx"
 description := "A HTTP and reverse proxy, a mail proxy, and a generic TCP/UDP proxy server."
 homepage    := "https://nginx.org/"
-version     := 1.30.0 sha256:058188c64bf22baecaa72b809a6318a4f9ba623889c554feab03f7cb853ab31b https://nginx.org/download/nginx-1.30.0.tar.gz
+version     := 1.30.8 sha256:f867314ada32e717b949930859656c48a72dc6657aec598db58af2f98a40e1c1 https://nginx.org/download/nginx-1.30.8.tar.gz
 license     := "BSD-2-Clause"

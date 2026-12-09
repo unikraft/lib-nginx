@@ -376,6 +376,12 @@
 #endif
 #endif
 
+#ifdef CONFIG_LIBNGINX_HTTP_REALIP
+#ifndef NGX_HTTP_REALIP
+#define NGX_HTTP_REALIP  1
+#endif
+#endif
+
 #ifndef NGX_HTTP_X_FORWARDED_FOR
 #define NGX_HTTP_X_FORWARDED_FOR  1
 #endif

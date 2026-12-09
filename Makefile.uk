@@ -140,6 +140,7 @@ LIBNGINX_SRCS-y += $(LIBNGINX_SRC)/event/ngx_event_posted.c
 LIBNGINX_SRCS-y += $(LIBNGINX_SRC)/event/ngx_event_timer.c
 LIBNGINX_SRCS-y += $(LIBNGINX_SRC)/event/ngx_event_udp.c
 LIBNGINX_SRCS-$(CONFIG_LIBSSL) += $(LIBNGINX_SRC)/event/ngx_event_openssl.c
+LIBNGINX_SRCS-$(CONFIG_LIBSSL) += $(LIBNGINX_SRC)/event/ngx_event_openssl_cache.c
 LIBNGINX_SRCS-$(CONFIG_LIBSSL) += $(LIBNGINX_SRC)/event/ngx_event_openssl_stapling.c
 LIBNGINX_SRCS-y += $(LIBNGINX_SRC)/os/unix/ngx_alloc.c
 LIBNGINX_SRCS-y += $(LIBNGINX_SRC)/os/unix/ngx_channel.c
@@ -214,6 +215,7 @@ LIBNGINX_SRCS-$(CONFIG_LIBNGINX_HTTP_AUTH_BASIC) += $(LIBNGINX_SRC)/http/modules
 LIBNGINX_SRCS-$(CONFIG_LIBNGINX_HTTP_ACCESS) += $(LIBNGINX_SRC)/http/modules/ngx_http_access_module.c
 LIBNGINX_SRCS-$(CONFIG_LIBNGINX_HTTP_LIMIT_CONN) += $(LIBNGINX_SRC)/http/modules/ngx_http_limit_conn_module.c
 LIBNGINX_SRCS-$(CONFIG_LIBNGINX_HTTP_LIMIT_REQ) += $(LIBNGINX_SRC)/http/modules/ngx_http_limit_req_module.c
+LIBNGINX_SRCS-$(CONFIG_LIBNGINX_HTTP_REALIP) += $(LIBNGINX_SRC)/http/modules/ngx_http_realip_module.c
 LIBNGINX_SRCS-$(CONFIG_LIBNGINX_HTTP_GEO) += $(LIBNGINX_SRC)/http/modules/ngx_http_geo_module.c
 LIBNGINX_SRCS-$(CONFIG_LIBNGINX_HTTP_GEOIP) += $(LIBNGINX_SRC)/http/modules/ngx_http_geoip_module.c
 LIBNGINX_SRCS-$(CONFIG_LIBNGINX_HTTP_MAP) += $(LIBNGINX_SRC)/http/modules/ngx_http_map_module.c
@@ -222,7 +224,9 @@ LIBNGINX_SRCS-$(CONFIG_LIBNGINX_HTTP_REFERER) += $(LIBNGINX_SRC)/http/modules/ng
 LIBNGINX_SRCS-$(CONFIG_LIBNGINX_HTTP_REWRITE) += $(LIBNGINX_SRC)/http/modules/ngx_http_rewrite_module.c
 LIBNGINX_SRCS-$(CONFIG_LIBNGINX_HTTP_SSL) += $(LIBNGINX_SRC)/http/modules/ngx_http_ssl_module.c
 LIBNGINX_SRCS-$(CONFIG_LIBNGINX_HTTP_PROXY) += $(LIBNGINX_SRC)/http/modules/ngx_http_proxy_module.c
-LIBNGINX_SRCS-$(CONFIG_LIBNGINX_HTTP_PROXY) += $(LIBNGINX_SRC)/http/modules/ngx_http_proxy_v2_module.c
+ifeq ($(CONFIG_LIBNGINX_HTTP_PROXY)$(CONFIG_LIBNGINX_HTTP_V2),yy)
+LIBNGINX_SRCS-y += $(LIBNGINX_SRC)/http/modules/ngx_http_proxy_v2_module.c
+endif
 LIBNGINX_SRCS-$(CONFIG_LIBNGINX_HTTP_FASTCGI) += $(LIBNGINX_SRC)/http/modules/ngx_http_fastcgi_module.c
 LIBNGINX_SRCS-$(CONFIG_LIBNGINX_HTTP_UWSGI) += $(LIBNGINX_SRC)/http/modules/ngx_http_uwsgi_module.c
 LIBNGINX_SRCS-$(CONFIG_LIBNGINX_HTTP_SCGI) += $(LIBNGINX_SRC)/http/modules/ngx_http_scgi_module.c

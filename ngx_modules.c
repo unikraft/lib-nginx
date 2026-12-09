@@ -16,7 +16,7 @@ extern ngx_module_t  ngx_http_module;
 extern ngx_module_t  ngx_http_core_module;
 extern ngx_module_t  ngx_http_log_module;
 
-#ifdef CONFIG_LIBNGINX_UPSTREAM
+#ifdef CONFIG_LIBNGINX_HTTP_UPSTREAM
 extern ngx_module_t  ngx_http_upstream_module;
 #endif
 
@@ -133,10 +133,6 @@ extern ngx_module_t  ngx_http_limit_req_module;
 extern ngx_module_t  ngx_http_realip_module;
 #endif
 
-#ifdef CONFIG_LIBNGINX_HTTP_STATUS
-extern ngx_module_t  ngx_http_status_module;
-#endif
-
 #ifdef CONFIG_LIBNGINX_HTTP_GEO
 extern ngx_module_t  ngx_http_geo_module;
 #endif
@@ -167,6 +163,10 @@ extern ngx_module_t  ngx_http_ssl_module;
 
 #ifdef CONFIG_LIBNGINX_HTTP_PROXY
 extern ngx_module_t  ngx_http_proxy_module;
+#endif
+
+#if defined(CONFIG_LIBNGINX_HTTP_PROXY) && defined(CONFIG_LIBNGINX_HTTP_V2)
+extern ngx_module_t  ngx_http_proxy_v2_module;
 #endif
 
 #ifdef CONFIG_LIBNGINX_HTTP_FASTCGI
@@ -327,8 +327,9 @@ extern ngx_module_t  ngx_stream_ssl_preread_module;
 #endif
 #endif
 
-#ifdef CONFIG_LIBNSSL
+#ifdef CONFIG_LIBSSL
 extern ngx_module_t  ngx_openssl_module;
+extern ngx_module_t  ngx_openssl_cache_module;
 #endif
 
 #ifdef CONFIG_LIBPCRE
@@ -348,7 +349,7 @@ ngx_module_t *ngx_modules[] = {
     &ngx_http_core_module,
     &ngx_http_log_module,
 
-#ifdef CONFIG_LIBNGINX_UPSTREAM
+#ifdef CONFIG_LIBNGINX_HTTP_UPSTREAM
     &ngx_http_upstream_module,
 #endif
 
@@ -465,10 +466,6 @@ ngx_module_t *ngx_modules[] = {
     &ngx_http_realip_module,
 #endif
 
-#ifdef CONFIG_LIBNGINX_HTTP_STATUS
-    &ngx_http_status_module,
-#endif
-
 #ifdef CONFIG_LIBNGINX_HTTP_GEO
     &ngx_http_geo_module,
 #endif
@@ -499,6 +496,10 @@ ngx_module_t *ngx_modules[] = {
 
 #ifdef CONFIG_LIBNGINX_HTTP_PROXY
     &ngx_http_proxy_module,
+#endif
+
+#if defined(CONFIG_LIBNGINX_HTTP_PROXY) && defined(CONFIG_LIBNGINX_HTTP_V2)
+    &ngx_http_proxy_v2_module,
 #endif
 
 #ifdef CONFIG_LIBNGINX_HTTP_FASTCGI
@@ -659,8 +660,9 @@ ngx_module_t *ngx_modules[] = {
 #endif
 #endif
 
-#ifdef CONFIG_LIBNSSL
+#ifdef CONFIG_LIBSSL
     &ngx_openssl_module,
+    &ngx_openssl_cache_module,
 #endif
 
 #ifdef CONFIG_LIBPCRE
@@ -682,13 +684,14 @@ char *ngx_module_names[] = {
     "ngx_http_module",
     "ngx_http_core_module",
     "ngx_http_log_module",
+
+#ifdef CONFIG_LIBNGINX_HTTP_UPSTREAM
+    "ngx_http_upstream_module",
+#endif
+
     "ngx_http_write_filter_module",
     "ngx_http_header_filter_module",
     "ngx_http_chunked_filter_module",
-
-#ifdef CONFIG_LIBNGINX_UPSTREAM
-    "ngx_http_upstream_module",
-#endif
 
 #ifdef CONFIG_LIBNGINX_HTTP_V2
     "ngx_http_v2_filter_module",
@@ -799,10 +802,6 @@ char *ngx_module_names[] = {
     "ngx_http_realip_module",
 #endif
 
-#ifdef CONFIG_LIBNGINX_HTTP_STATUS
-    "ngx_http_status_module",
-#endif
-
 #ifdef CONFIG_LIBNGINX_HTTP_GEO
     "ngx_http_geo_module",
 #endif
@@ -833,6 +832,10 @@ char *ngx_module_names[] = {
 
 #ifdef CONFIG_LIBNGINX_HTTP_PROXY
     "ngx_http_proxy_module",
+#endif
+
+#if defined(CONFIG_LIBNGINX_HTTP_PROXY) && defined(CONFIG_LIBNGINX_HTTP_V2)
+    "ngx_http_proxy_v2_module",
 #endif
 
 #ifdef CONFIG_LIBNGINX_HTTP_FASTCGI
@@ -993,8 +996,9 @@ char *ngx_module_names[] = {
 #endif
 #endif
 
-#ifdef CONFIG_LIBNSSL
+#ifdef CONFIG_LIBSSL
     "ngx_openssl_module",
+    "ngx_openssl_cache_module",
 #endif
 
 #ifdef CONFIG_LIBPCRE

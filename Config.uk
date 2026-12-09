@@ -248,13 +248,6 @@ config LIBNGINX_HTTP_REALIP
 		The ngx_http_realip_module module is used to change the client address and 
 		optional port to those sent in the specified header field.
 
-config LIBNGINX_HTTP_STATUS
-	bool "Enable ngx_http_status_module"
-	default n
-	help
-		The ngx_http_status_module module provides access to various status 
-		information.
-
 config LIBNGINX_HTTP_GEO
 	bool "Enable ngx_http_geo_module"
 	default y
